@@ -21,7 +21,7 @@ function makeGrid(gridSize) {
     };
 };
 
-makeGrid(16);
+makeGrid(4);
 const square = document.querySelectorAll(".square");
 
 function draw(event) {
