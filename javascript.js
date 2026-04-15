@@ -1,11 +1,11 @@
 const container = document.querySelector(".container");
-const containerDim = container.clientWidth;
+const containerDim = Math.floor(container.clientWidth);
 const drawErase = document.querySelector("#drawErase");
 const clear = document.querySelector("#clear");
 const dim = document.querySelector("#dim");
 
 dim.addEventListener("click",() =>{
-    newgridSize = prompt("Text");
+    const newgridSize = prompt("Text");
     container.replaceChildren();
     makeGrid(Number(newgridSize));
 });
@@ -17,11 +17,11 @@ function makeGrid(gridSize) {
         div.style.width = `${containerDim/gridSize}px`;
         div.style.height = `${containerDim/gridSize}px`;
         container.appendChild(div);
+        div.addEventListener("mouseover",draw);
     };
 };
 
 makeGrid(16);
-
 const square = document.querySelectorAll(".square");
 
 function draw(event) {
@@ -43,10 +43,6 @@ function draw(event) {
         }
     };
 };
-
-square.forEach(element => {
-    element.addEventListener("mouseover", draw);
-});
 
 drawErase.addEventListener("click", ()=>{
     if (drawErase.textContent === "Draw") {
