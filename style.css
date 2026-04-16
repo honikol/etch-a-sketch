@@ -7,10 +7,11 @@ body {
 
 .center {
     padding: 4px;
-    height: 60vh;
-    width: 50vh;
+    height: 400px;
+    width: 300px;
     display: flex;
     flex-direction: column;
+    border: 2px solid black;
 }
 
 .header {

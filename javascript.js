@@ -1,28 +1,35 @@
 const container = document.querySelector(".container");
-const containerDim = Math.floor(container.clientWidth);
+const containerDim = container.getBoundingClientRect().width-4;
 const drawErase = document.querySelector("#drawErase");
 const clear = document.querySelector("#clear");
 const dim = document.querySelector("#dim");
 
 dim.addEventListener("click",() =>{
-    const newgridSize = prompt("Text");
-    container.replaceChildren();
-    makeGrid(Number(newgridSize));
+    const newgridSize = Number(prompt("Enter a side length between 2 and 100 inclusive"));
+    if (newgridSize >100 || newgridSize <=1 || !Number.isInteger(newgridSize)){
+        alert("Value must be integer between 2 and 100 inclusive");
+    }
+    else {
+        container.replaceChildren();
+        makeGrid(Number(newgridSize));
+    }
+
 });
 
 function makeGrid(gridSize) {
     for (let i=0; i<(gridSize**2); i++) {
         const div=document.createElement("div");
         div.classList.add("square");
-        div.style.width = `${containerDim/gridSize}px`;
-        div.style.height = `${containerDim/gridSize}px`;
+        div.style.width = `${Math.floor(containerDim/gridSize)}px`;
+        div.style.height = `${Math.floor(containerDim/gridSize)}px`;
+        // div.textContent = containerDim;
         container.appendChild(div);
         div.addEventListener("mouseover",draw);
     };
 };
 
-makeGrid(4);
-const square = document.querySelectorAll(".square");
+makeGrid(16);
+
 
 function draw(event) {
     if (event.buttons === 1) {
@@ -54,7 +61,7 @@ drawErase.addEventListener("click", ()=>{
 });
 
 clear.addEventListener("click",()=>{
-    square.forEach(element => {
+    document.querySelectorAll(".square").forEach(element => {
         element.style.backgroundColor = "white";
         element.style.opacity = "0.1";
     })
