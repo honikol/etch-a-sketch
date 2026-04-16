@@ -31,3 +31,8 @@ body {
     aspect-ratio: 1/1;
     margin: 4px;
 }
+
+.container, .square {
+    user-select: none;
+    -webkit-user-drag: none;
+}

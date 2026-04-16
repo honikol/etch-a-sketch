@@ -22,6 +22,7 @@ function makeGrid(gridSize) {
         div.classList.add("square");
         div.style.width = `${Math.floor(containerDim/gridSize)}px`;
         div.style.height = `${Math.floor(containerDim/gridSize)}px`;
+        div.setAttribute("draggable","false");
         // div.textContent = containerDim;
         container.appendChild(div);
         div.addEventListener("mouseover",draw);
